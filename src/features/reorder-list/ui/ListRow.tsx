@@ -9,17 +9,15 @@ type Props = {
   listId: string;
   item: Item;
   index: number;
-  isPinned: boolean;
 };
 
-export function ListRow({ listId, item, index, isPinned }: Props) {
+export function ListRow({ listId, item, index }: Props) {
   // payload は “業務データを特定する最小情報”
   const payload: DragPayload = {
     kind: "LIST_ITEM",
     listId,
     itemId: item.id,
     index, // 発生源 index
-    isPinned,
   };
 
   return (

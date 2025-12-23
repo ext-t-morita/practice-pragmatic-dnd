@@ -11,9 +11,9 @@ const meta = preview.meta({
     listId: "list-a",
     title: "Reorder List Sandbox",
     initialItems: [
-      { id: "task-1", title: "Task 1", isPinned: false },
-      { id: "task-2", title: "Task 2", isPinned: false },
-      { id: "task-3", title: "Task 3", isPinned: false },
+      { id: "task-1", title: "Task 1" },
+      { id: "task-2", title: "Task 2" },
+      { id: "task-3", title: "Task 3" },
     ],
   },
 });

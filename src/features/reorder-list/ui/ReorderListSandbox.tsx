@@ -51,7 +51,7 @@ function SandboxInner(props: { title: string; listId: string }) {
 
       <div className="space-y-2">
         {items.map((item, index) => (
-          <ListRow key={item.id} listId={props.listId} item={item} index={index} isPinned={false} />
+          <ListRow key={item.id} listId={props.listId} item={item} index={index} />
         ))}
       </div>
 

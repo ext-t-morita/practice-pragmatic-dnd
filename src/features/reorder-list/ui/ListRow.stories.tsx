@@ -16,6 +16,5 @@ export const Default = meta.story({
     listId: "list-a",
     index: 0,
     item: { id: "task-1", title: "Task 1" },
-    isPinned: false,
   },
 });
