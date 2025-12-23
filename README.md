@@ -43,23 +43,23 @@ Auth.js v5 はこれから組み込む想定です。導入時は `src/app/api/a
 
 ## 4. スクリプト
 
-| コマンド                                     | 説明                                                                                             |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| `pnpm dev`                                   | 開発サーバー起動                                                                                 |
-| `pnpm build` / `pnpm start`                  | 本番ビルド / 実行（デフォは Turbopack）                                                          |
-| `pnpm build:webpack`                         | Turbopack で問題が出る場合のフォールバックビルド                                                 |
-| `pnpm lint`                                  | Biome + ESLint の複合チェック                                                                    |
-| `pnpm lint:biome` / `pnpm lint:eslint`       | 個別実行（高速確認/詳細確認）                                                                    |
-| `pnpm format`                                | Prettier（md/json 等）→ Biome（TS/JS）の順で整形                                                 |
-| `pnpm format:prettier` / `pnpm format:biome` | 各整形のみ                                                                                       |
-| `pnpm format:unsafe`                         | Biome の unsafe write                                                                            |
-| `pnpm typecheck`                             | `tsc --noEmit`                                                                                   |
-| `pnpm check`                                 | `pnpm lint` + `pnpm typecheck` セット                                                            |
-| `pnpm tokens:build`                          | `src/tokens/index.ts` をソースとして `variables.css` を生成（Lefthook pre-commit で自動実行） |
-| `pnpm storybook` / `pnpm build-storybook`    | Storybook 起動 / ビルド                                                                          |
-| `pnpm test`                                  | Vitest                                                                                           |
-| `pnpm test:storybook`                        | Storybook Test Runner（別ターミナルで `pnpm storybook -- --ci --port 6006` を起動してから実行）  |
-| `pnpm prepare`                               | Lefthook install                                                                                 |
+| コマンド                                     | 説明                                                                                            |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `pnpm dev`                                   | 開発サーバー起動                                                                                |
+| `pnpm build` / `pnpm start`                  | 本番ビルド / 実行（デフォは Turbopack）                                                         |
+| `pnpm build:webpack`                         | Turbopack で問題が出る場合のフォールバックビルド                                                |
+| `pnpm lint`                                  | Biome + ESLint の複合チェック                                                                   |
+| `pnpm lint:biome` / `pnpm lint:eslint`       | 個別実行（高速確認/詳細確認）                                                                   |
+| `pnpm format`                                | Prettier（md/json 等）→ Biome（TS/JS）の順で整形                                                |
+| `pnpm format:prettier` / `pnpm format:biome` | 各整形のみ                                                                                      |
+| `pnpm format:unsafe`                         | Biome の unsafe write                                                                           |
+| `pnpm typecheck`                             | `tsc --noEmit`                                                                                  |
+| `pnpm check`                                 | `pnpm lint` + `pnpm typecheck` セット                                                           |
+| `pnpm tokens:build`                          | `src/tokens/index.ts` をソースとして `variables.css` を生成（Lefthook pre-commit で自動実行）   |
+| `pnpm storybook` / `pnpm build-storybook`    | Storybook 起動 / ビルド                                                                         |
+| `pnpm test`                                  | Vitest                                                                                          |
+| `pnpm test:storybook`                        | Storybook Test Runner（別ターミナルで `pnpm storybook -- --ci --port 6006` を起動してから実行） |
+| `pnpm prepare`                               | Lefthook install                                                                                |
 
 ---
 
