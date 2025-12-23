@@ -6,3 +6,4 @@ coverage
 storybook-static
 build-storybook
 public
+*.code-workspace
