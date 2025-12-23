@@ -82,7 +82,7 @@ src/
 ## 5. Design System / Styling
 
 - Tailwind v4 + PostCSS。`globals.css` から design token を `@theme inline` で export。Biome の `useSortedClasses` に従いユーティリティ順序を整える。
-- デザイントークンの単一ソースは `src/ui/tokens/index.ts`。`pnpm tokens:build`（Lefthook pre-commit が自動実行）で `variables.css` を再生成し、Tailwind v4 から参照する。
+- デザイントークンの単一ソースは `src/tokens/index.ts`。`pnpm tokens:build`（Lefthook pre-commit が自動実行）で `variables.css` を再生成し、Tailwind v4 から参照する。
 - Design System は `ui/` or `components/` に配置。再利用前提で feature 特化 props を避ける。
 - Token 原則: フラット命名・Light/Dark 両対応・WCAG 準拠コントラスト。
 - コンポーネント原則: ARIA 遵守、Radix UI ポリシーに準拠、Control と Presentation を分離。

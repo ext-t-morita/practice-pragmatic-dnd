@@ -43,23 +43,23 @@ Auth.js v5 はこれから組み込む想定です。導入時は `src/app/api/a
 
 ## 4. スクリプト
 
-| コマンド                                     | 説明                                                                                            |
-| -------------------------------------------- | ----------------------------------------------------------------------------------------------- |
-| `pnpm dev`                                   | 開発サーバー起動                                                                                |
-| `pnpm build` / `pnpm start`                  | 本番ビルド / 実行（デフォは Turbopack）                                                         |
-| `pnpm build:webpack`                         | Turbopack で問題が出る場合のフォールバックビルド                                                |
-| `pnpm lint`                                  | Biome + ESLint の複合チェック                                                                   |
-| `pnpm lint:biome` / `pnpm lint:eslint`       | 個別実行（高速確認/詳細確認）                                                                   |
-| `pnpm format`                                | Prettier（md/json 等）→ Biome（TS/JS）の順で整形                                                |
-| `pnpm format:prettier` / `pnpm format:biome` | 各整形のみ                                                                                      |
-| `pnpm format:unsafe`                         | Biome の unsafe write                                                                           |
-| `pnpm typecheck`                             | `tsc --noEmit`                                                                                  |
-| `pnpm check`                                 | `pnpm lint` + `pnpm typecheck` セット                                                           |
-| `pnpm tokens:build`                          | `src/ui/tokens/index.ts` をソースとして `variables.css` を生成（Lefthook pre-commit で自動実行） |
-| `pnpm storybook` / `pnpm build-storybook`    | Storybook 起動 / ビルド                                                                         |
-| `pnpm test`                                  | Vitest                                                                                          |
-| `pnpm test:storybook`                        | Storybook Test Runner（別ターミナルで `pnpm storybook -- --ci --port 6006` を起動してから実行） |
-| `pnpm prepare`                               | Lefthook install                                                                                |
+| コマンド                                     | 説明                                                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                                   | 開発サーバー起動                                                                                 |
+| `pnpm build` / `pnpm start`                  | 本番ビルド / 実行（デフォは Turbopack）                                                          |
+| `pnpm build:webpack`                         | Turbopack で問題が出る場合のフォールバックビルド                                                 |
+| `pnpm lint`                                  | Biome + ESLint の複合チェック                                                                    |
+| `pnpm lint:biome` / `pnpm lint:eslint`       | 個別実行（高速確認/詳細確認）                                                                    |
+| `pnpm format`                                | Prettier（md/json 等）→ Biome（TS/JS）の順で整形                                                 |
+| `pnpm format:prettier` / `pnpm format:biome` | 各整形のみ                                                                                       |
+| `pnpm format:unsafe`                         | Biome の unsafe write                                                                            |
+| `pnpm typecheck`                             | `tsc --noEmit`                                                                                   |
+| `pnpm check`                                 | `pnpm lint` + `pnpm typecheck` セット                                                            |
+| `pnpm tokens:build`                          | `src/tokens/index.ts` をソースとして `variables.css` を生成（Lefthook pre-commit で自動実行） |
+| `pnpm storybook` / `pnpm build-storybook`    | Storybook 起動 / ビルド                                                                          |
+| `pnpm test`                                  | Vitest                                                                                           |
+| `pnpm test:storybook`                        | Storybook Test Runner（別ターミナルで `pnpm storybook -- --ci --port 6006` を起動してから実行）  |
+| `pnpm prepare`                               | Lefthook install                                                                                 |
 
 ---
 
@@ -77,29 +77,34 @@ src/
  └─ tests/          # 統合/ユニット/visual/E2E
 ```
 
-トークンは `src/ui/tokens` で管理し、Tailwind v4 では `@config` / `@source` を `globals.css` に記述して設定ファイルを明示的に読み込みます。`app/` には複雑ロジックを置かず、`features/` か `shared/` に寄せてください。
+トークンは `src/tokens` で管理し、Tailwind v4 では `@config` / `@source` を `globals.css` に記述して設定ファイルを明示的に読み込みます。`app/` には複雑ロジックを置かず、`features/` か `shared/` に寄せてください。
 
 ### Design System / Typography
-- フォントSOOT: `src/ui/tokens/index.ts` → `pnpm tokens:build` で `variables.css` 生成。
+
+- フォントSOOT: `src/tokens/index.ts` → `pnpm tokens:build` で `variables.css` 生成。
 - ベース: **Noto Sans JP + Inter + system UI**（body / 標準テキスト）。
 - 見出し: **Noto Serif JP** を優先（`font-heading` ユーティリティ、または h1–h3 のベース指定済み）。
 - Tailwind拡張: `font-sans` / `font-serif` / `font-heading` は CSS変数を参照するよう `tailwind.config.ts` で再定義。
 
 ### ビルドのトラブルシュート
+
 - Turbopack パニックや環境依存エラーが出る場合は `pnpm build:webpack` を使用（`NEXT_BUILDER=webpack next build`）。CI ではデフォルトの Turbopack を使用。
 
 ## 9. 初期スキャフォールド / CDD の入り口
+
 - `features/auth` に Server Action（`invite-user`）、Client コンポーネント（`InviteForm`）、ドメインモデルを配置済み。
 - API 契約は `types/api/auth.ts` から共有。Server/Client と Storybook で同じ型を利用する方針。
 - 認可ポリシーの初期 ADR: `docs/ADR-0001-authz.md`。
 
 ### 配置とインポートの原則（FSD-lite）
-- 汎用 UI（Design System）: `@/ui/components` / `@/ui/tokens` を参照し、feature 固有の props を持たない。
+
+- 汎用 UI（Design System）: `@/components` / `@/tokens` を参照し、feature 固有の props を持たない。
 - 機能固有のロジック・UI 組み立て: `src/features/<name>/...` に閉じる。例: `@features/auth/components/InviteForm`.
 - ドメインモデルが複数機能で共有されると判断した時点で `src/entities` または `src/types` へ昇格させる。
 - API 契約は `src/types/api/<feature>.ts` に置き、Server Actions / Route Handlers / Client で共通利用する。
 
 ### CDD チェックリスト（最小版）
+
 1. 課題を Issue 化（対象 feature、必要な環境変数、Server Action/Route を明記）
 2. ADR が必要なら `docs/ADR-xxxx.md` を追加し、AGENTS/README と整合性確認
 3. `features/<name>` に実装（Server Action + Client UI + 型 + テストを同居）
@@ -133,7 +138,7 @@ src/
 ## 8. ヒント / FAQ
 
 - ESLint を常時走らせたい場合は `lefthook.yml` のコメントを外して `next lint` などを追加してください。コミット時間が延びる点に注意。
-- デザイントークンの単一ソースは `src/ui/tokens/index.ts`。`pnpm tokens:build`（Lefthook pre-commit）が `variables.css` を自動再生成します。`tailwind.config.ts` 拡張も忘れずに。
+- デザイントークンの単一ソースは `src/tokens/index.ts`。`pnpm tokens:build`（Lefthook pre-commit）が `variables.css` を自動再生成します。`tailwind.config.ts` 拡張も忘れずに。
 - Auth Provider を追加するときは `.env.example` にプレースホルダーを忘れず追加し、Server Actions での権限制御を徹底してください。
 
 ---

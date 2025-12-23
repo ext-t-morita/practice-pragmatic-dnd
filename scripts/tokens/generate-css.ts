@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 
-import { buildCssVariableMap } from "../../src/ui/tokens/index.ts";
+import { buildCssVariableMap } from "../../src/tokens/index.ts";
 
 const sortEntries = (entries: [string, string][]) => entries.sort(([a], [b]) => a.localeCompare(b));
 
@@ -205,7 +205,7 @@ html {
 }
 `;
 
-const outFile = path.join(process.cwd(), "src/ui/tokens/variables.css");
+const outFile = path.join(process.cwd(), "src/tokens/variables.css");
 
 fs.writeFileSync(outFile, `${TEMPLATE}\n`, { encoding: "utf8" });
 

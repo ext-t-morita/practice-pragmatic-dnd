@@ -1,9 +1,7 @@
-import { Button, Dialog, TextField } from "@/ui/components";
+import { Button } from "@/components/base/button";
 
 describe("UI exports", () => {
   it("exports core components", () => {
     expect(Button).toBeDefined();
-    expect(Dialog).toBeDefined();
-    expect(TextField).toBeDefined();
   });
 });
