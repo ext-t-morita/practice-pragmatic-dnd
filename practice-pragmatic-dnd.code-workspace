@@ -62,6 +62,11 @@
         "source.fixAll.biome": "always",
       },
     },
+    "[jsonc]": {
+      "editor.defaultFormatter": "prettier.prettier-vscode",
+      "editor.formatOnSave": true,
+    },
+    "prettier.trailingComma": "none",
     // Next.js特有のルール(eslint)は保存時には走らせない（重くなるため）、
     // または、警告として表示するだけにする
     "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact"],
