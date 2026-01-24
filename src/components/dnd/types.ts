@@ -32,6 +32,17 @@ export type DragPayload =
       nodeType: string;
     };
 
+export type DropTargetData =
+  | {
+      kind: "LIST";
+      listId: string;
+    }
+  | {
+      kind: "LIST_ITEM";
+      listId: string;
+      index: number;
+    };
+
 /**
  * DnD の UI 状態は “業務 state” と分離。
  * drag 中に見た目を変えるためだけに使う。
@@ -39,4 +50,8 @@ export type DragPayload =
 export type DndUiState = {
   activeId: string | null;
   activeKind: DragPayload["kind"] | null;
+};
+
+export const isListItem = (p: DragPayload): p is Extract<DragPayload, { kind: "LIST_ITEM" }> => {
+  return p.kind === "LIST_ITEM";
 };
